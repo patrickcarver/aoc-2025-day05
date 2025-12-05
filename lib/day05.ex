@@ -41,8 +41,6 @@ defmodule Day05 do
   end
 
   def count_fresh_of_available({fresh_ranges, available}) do
-    {fresh_ranges, available}
-
     Enum.reduce(available, 0, fn ingredient_id, count ->
       is_in_any_range =
         Enum.any?(fresh_ranges, fn range -> ingredient_id in range end)
@@ -52,6 +50,15 @@ defmodule Day05 do
       else
         count
       end
+    end)
+  end
+
+  def fresh_ranges(list) do
+    Enum.map(list, fn line ->
+      line
+      |> String.split("-")
+      |> Enum.map(&String.to_integer/1)
+      |> then(fn [first, last] -> first..last end)
     end)
   end
 
@@ -66,14 +73,5 @@ defmodule Day05 do
     available = rest |> tl() |> Enum.map(&String.to_integer/1)
 
     {fresh_ranges, available}
-  end
-
-  def fresh_ranges(list) do
-    Enum.map(list, fn line ->
-      line
-      |> String.split("-")
-      |> Enum.map(&String.to_integer/1)
-      |> then(fn [first, last] -> first..last end)
-    end)
   end
 end
